@@ -1,15 +1,16 @@
 import { FlatList, StyleSheet, Text, View } from 'react-native'
 import React, { useEffect, useState } from 'react'
+import Tarjeta1 from '../components/Tarjeta1'
 
 export default function ListaScreen() {
-    const[data, setData] = useState([])
+    const [data, setData] = useState([])
 
-    useEffect(()=>{
-            cargarDatos()
-            console.log(data); 
-    
-        },[])
-    
+    useEffect(() => {
+        cargarDatos()
+        console.log(data);
+
+    }, [])
+
 
     async function cargarDatos() {
         const resp = await fetch('https://jritsqmet.github.io/web-api/video_juegos.json');
@@ -17,16 +18,18 @@ export default function ListaScreen() {
         setData(json.videojuegos);
     }
 
-    type juego={
-        titulo:String
+    type juego = {
+        titulo: String
     }
     return (
         <View>
             <Text>ListaScreen</Text>
             <FlatList
                 data={data}
-                renderItem={ ({item} : {item:juego})=>
-                <Text>{item.titulo}</Text>}/>
+                renderItem={({ item }) =>
+                    <Tarjeta1 datos={item} />
+                }
+            />
         </View>
     )
 }
